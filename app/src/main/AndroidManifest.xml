@@ -24,6 +24,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".WorkActivity"
+            android:exported="true"
+            android:label="Área de Trabajo"
+            android:theme="@style/Theme.Lab14moviles" />
+
         <receiver
             android:name=".SimpleWidget"
             android:exported="true">

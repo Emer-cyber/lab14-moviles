@@ -42,6 +42,7 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
@@ -119,11 +120,23 @@ fun MainScreen() {
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "1. Sal de la app presionando el botón Home (círculo) del emulador.\n2. Mantén presionado un espacio vacío de la pantalla de inicio.\n3. Selecciona 'Widgets' y busca 'Lab14-moviles'.\n4. Arrastra el Widget al escritorio y presiona el botón 'Página Principal'.",
+                        text = "1. Sal de la app presionando el botón Home (círculo) del celular.\n2. Mantén presionado un espacio vacío de la pantalla de inicio.\n3. Selecciona 'Widgets' y busca 'Lab14-moviles'.\n4. Arrastra el Widget al escritorio para usar los botones 'Home' y 'Work'.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            androidx.compose.material3.Button(
+                onClick = {
+                    val intent = android.content.Intent(context, WorkActivity::class.java)
+                    context.startActivity(intent)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                androidx.compose.material3.Text(text = "Ir a Vista de Trabajo (Work)")
             }
         }
     }
