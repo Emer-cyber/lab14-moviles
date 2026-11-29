@@ -10,7 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -63,8 +64,9 @@ fun MainScreen() {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(20.dp),
-            verticalArrangement = Arrangement.Center,
+                .padding(20.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Card(
@@ -137,6 +139,36 @@ fun MainScreen() {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 androidx.compose.material3.Text(text = "Ir a Vista de Trabajo (Work)")
+            }
+
+            androidx.compose.material3.OutlinedButton(
+                onClick = {
+                    val intent = android.content.Intent(context, GuestReservationActivity::class.java)
+                    context.startActivity(intent)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                androidx.compose.material3.Text(text = "🏨 Ver Mi Reserva (Hab. 204)")
+            }
+
+            androidx.compose.material3.OutlinedButton(
+                onClick = {
+                    val intent = android.content.Intent(context, GuestServicesActivity::class.java)
+                    context.startActivity(intent)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                androidx.compose.material3.Text(text = "🛎️ Servicios & Room Service")
+            }
+
+            androidx.compose.material3.OutlinedButton(
+                onClick = {
+                    val intent = android.content.Intent(context, GuestChatActivity::class.java)
+                    context.startActivity(intent)
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                androidx.compose.material3.Text(text = "💬 Chat con Recepción")
             }
         }
     }

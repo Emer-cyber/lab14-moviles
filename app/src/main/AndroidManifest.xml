@@ -30,6 +30,24 @@
             android:label="Área de Trabajo"
             android:theme="@style/Theme.Lab14moviles" />
 
+        <activity
+            android:name=".GuestReservationActivity"
+            android:exported="true"
+            android:label="Mi Reserva"
+            android:theme="@style/Theme.Lab14moviles" />
+
+        <activity
+            android:name=".GuestChatActivity"
+            android:exported="true"
+            android:label="Chat con Recepción"
+            android:theme="@style/Theme.Lab14moviles" />
+
+        <activity
+            android:name=".GuestServicesActivity"
+            android:exported="true"
+            android:label="Servicios a la Habitación"
+            android:theme="@style/Theme.Lab14moviles" />
+
         <receiver
             android:name=".SimpleWidget"
             android:exported="true">
@@ -39,6 +57,17 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/simple_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".HotelGuestWidget"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hotel_guest_widget_info" />
         </receiver>
     </application>
 
