@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Lab14-moviles</string>
+    <string name="hotel_widget_description">Widget de estadía y servicios para huéspedes del Hotel</string>
 </resources>
